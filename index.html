@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calle 72: más recursos y más tiempo de ejecución</title>
+<meta name="description" content="Avance de una investigación periodística sobre el contrato LP-024-2024 y la transformación de la Calle 72 de Barranquilla.">
+<style>
+  :root {
+    --acento: #c8102e;
+    --texto: #18212b;
+    --secundario: #59616b;
+    --fondo: #f5f2ed;
+    --borde: #ddd8d0;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--texto);
+    background: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  .contenedor {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header {
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+    padding: 42px 0 36px;
+  }
+  .seccion, h2, h3, .bajada, .firma, .aviso, .cifras,
+  figcaption, .metodologia, footer, .enlace-grafico {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .seccion {
+    display: inline-block;
+    background: var(--acento);
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.12;
+    margin: 18px 0 15px;
+  }
+  .bajada { font-size: 19px; line-height: 1.5; margin: 0 0 20px; }
+  .firma { color: var(--secundario); font-size: 14px; line-height: 1.7; margin: 0; }
+  main { padding-top: 32px; padding-bottom: 32px; }
+  p { margin: 0 0 20px; }
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 45px 0 17px;
+  }
+  a { color: var(--acento); text-underline-offset: 3px; }
+  .aviso {
+    background: var(--fondo);
+    border-left: 3px solid var(--acento);
+    padding: 15px 18px;
+    margin: 0 0 28px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .aviso strong { display: block; margin-bottom: 5px; }
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 32px 0 42px;
+  }
+  .cifra { border-top: 4px solid var(--acento); padding-top: 12px; }
+  .cifra strong { display: block; font-size: 28px; line-height: 1.2; }
+  .cifra span { display: block; font-size: 13px; color: var(--secundario); margin-top: 8px; line-height: 1.5; }
+  figure { margin: 28px 0; }
+  .foto img { width: 100%; height: auto; display: block; }
+  .foto-vertical { max-width: 500px; margin-left: auto; margin-right: auto; }
+  figcaption { color: var(--secundario); font-size: 13px; line-height: 1.55; margin-top: 9px; }
+  .grafico { border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); padding: 18px 0; }
+  iframe { width: 100%; border: 0; display: block; }
+  .enlace-grafico { font-size: 12px; margin: 6px 0 0; }
+  blockquote { border-left: 4px solid var(--acento); padding: 2px 0 2px 18px; margin: 28px 0; font-size: 22px; font-style: italic; }
+  blockquote p { margin: 0 0 7px; }
+  blockquote cite { display: block; font: normal 13px/1.5 Arial, Helvetica, sans-serif; color: var(--secundario); }
+  .metodologia { background: var(--fondo); border: 1px solid var(--borde); padding: 22px; margin-top: 42px; font-size: 14px; line-height: 1.6; }
+  .metodologia h2 { margin: 0 0 18px; font-size: 21px; }
+  .metodologia p { margin-bottom: 15px; }
+  .metodologia ul { margin: 0; padding-left: 20px; }
+  footer { border-top: 1px solid var(--borde); color: var(--secundario); font-size: 12px; padding: 20px 0 30px; }
+  @media (max-width: 560px) {
+    .contenedor { padding-left: 18px; padding-right: 18px; }
+    header { padding: 30px 0; }
+    body { font-size: 17px; }
+    .bajada { font-size: 17px; }
+    .cifras { gap: 9px; }
+    .cifra strong { font-size: 22px; }
+    .cifra span { font-size: 12px; }
+    .metodologia { padding: 16px; }
+  }
+  @media (max-width: 350px) {
+    .cifras { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenedor">
+    <span class="seccion">Ciudad · Periodismo de datos</span>
+    <h1>La transformación de la Calle 72: más recursos y más tiempo de ejecución</h1>
+    <p class="bajada">El valor del contrato pasó de $20.850 millones a $33.451 millones y su plazo se amplió en 242 días. Los informes de supervisión muestran diferencias entre el avance previsto y el ejecutado.</p>
+    <p class="firma">Por <strong>Ignacio José Acuña Rocha</strong><br>Barranquilla · 29 de noviembre de 2026</p>
+  </div>
+</header>
+<main class="contenedor">
+  <aside class="aviso">
+    <strong>Investigación periodística en desarrollo</strong>
+    Esta publicación presenta hallazgos preliminares con corte a julio de 2026. La investigación continúa y requiere nuevas verificaciones documentales, trabajo de campo y contraste con las fuentes involucradas. Los resultados no son conclusiones definitivas sobre el cumplimiento del contrato.
+  </aside>
+
+  <figure class="foto">
+    <img src="https://teoria.ignacioijar.me/wp-content/uploads/2026/09/x15.jpg" alt="Vista nocturna de la Avenida Shakira, con semáforos, marcas viales y alumbrado público.">
+    <figcaption>La Avenida Shakira se extiende bajo semáforos, luminarias y nuevas marcas viales. Fotografías: Ignacio Acuña. Fecha de captura pendiente de confirmación.</figcaption>
+  </figure>
+
+  <p>La intervención de la Calle 72 de Barranquilla, contratada mediante el proceso LP-024-2024, registró una adición de $12.601 millones y dos prórrogas durante el periodo analizado. En julio de 2026, el último informe de supervisión disponible en esta base reportaba un avance físico del 83,30 % frente al 85,40 % programado.</p>
+
+  <p>La revisión de 16 informes mensuales publicados en SECOP II, entre abril de 2025 y julio de 2026, permite seguir los cambios del contrato y las diferencias entre su programación y ejecución. Estos documentos constituyen un punto de partida para investigar qué se ha hecho con los recursos adicionales y cómo se refleja en las obras de movilidad, accesibilidad y espacio público.</p>
+
+  <div class="cifras">
+    <div class="cifra"><strong>60,44 %</strong><span>Aumento del valor contractual respecto al inicial.</span></div>
+    <div class="cifra"><strong>242 días</strong><span>Ampliación del plazo mediante dos prórrogas.</span></div>
+    <div class="cifra"><strong>83,30 %</strong><span>Avance físico reportado en julio de 2026.</span></div>
+  </div>
+
+  <h2>Un contrato que aumentó en $12.601 millones</h2>
+  <p>El contrato adjudicado al Consorcio Urbano LP tenía un valor inicial de $20.849.779.050. En marzo de 2026, el informe de supervisión n.º 12 registró una adición de $12.601.162.260, con lo cual el valor contractual ascendió a $33.450.941.310, un incremento del 60,44 %.</p>
+  <p>El plazo también cambió. La terminación prevista inicialmente para el 31 de diciembre de 2025 se trasladó al 30 de marzo de 2026 y, posteriormente, al 30 de agosto de 2026. Las dos prórrogas ampliaron el plazo en 242 días frente a la fecha inicial.</p>
+
+  <figure class="grafico">
+    <iframe title="Evolución del valor contractual de la Calle 72" src="https://datawrapper.dwcdn.net/YEURa/1/" height="520" loading="lazy"></iframe>
+    <p class="enlace-grafico"><a href="https://datawrapper.dwcdn.net/YEURa/1/" target="_blank" rel="noopener">Abrir gráfico completo</a></p>
+    <figcaption>Fuente: SECOP II, informes de supervisión del contrato LP-024-2024. Periodo: abril de 2025 a julio de 2026 (16 informes).</figcaption>
+  </figure>
+
+  <h2>Los recursos detrás de la obra</h2>
+  <p>El informe de julio de 2026 registró $23.618.128.330,23 como valor ejecutado acumulado y $18.641.379.062,23 como valor pagado acumulado. Son cifras reportadas por la supervisión y no equivalen, por sí solas, a una comprobación de los desembolsos.</p>
+  <p>Entre abril y mayo de ese mismo año aparece una diferencia que requiere explicación: el valor ejecutado acumulado pasó de $20.046 millones a $18.641 millones. La base conserva ambos registros sin corregirlos, a la espera de establecer si corresponden a ajustes contables, modificaciones de los informes u otra razón documentada.</p>
+
+  <figure class="grafico">
+    <iframe title="Evolución de la ejecución financiera del contrato" src="https://datawrapper.dwcdn.net/vYLk2/1/" height="540" loading="lazy"></iframe>
+    <p class="enlace-grafico"><a href="https://datawrapper.dwcdn.net/vYLk2/1/" target="_blank" rel="noopener">Abrir gráfico completo</a></p>
+    <figcaption>Fuente: SECOP II, informes de supervisión del contrato LP-024-2024 (16 informes; sin valor ejecutado reportado en los primeros tres). Los valores financieros son acumulados y requieren verificación de los soportes de pago.</figcaption>
+  </figure>
+
+  <h2>Una obra frente al cronograma</h2>
+  <p>Entre mayo de 2025 y julio de 2026, los 15 informes de ese periodo registraron un avance ejecutado inferior al programado. El informe de abril de 2025 también forma parte de la base, pero su dato de programación está pendiente de verificación por una diferencia entre versiones.</p>
+  <p>En febrero de 2026, la supervisión reportó un avance ejecutado del 81,47 %. En marzo, el porcentaje pasó al 53,30 %, coincidiendo con la adición presupuestal y la modificación del cronograma. Esta variación no permite concluir que la obra haya retrocedido físicamente: se requiere conocer la base de cálculo utilizada antes y después de la adición.</p>
+
+  <figure class="grafico">
+    <iframe title="Avance físico programado frente al ejecutado" src="https://datawrapper.dwcdn.net/7WQTL/1/" height="540" loading="lazy"></iframe>
+    <p class="enlace-grafico"><a href="https://datawrapper.dwcdn.net/7WQTL/1/" target="_blank" rel="noopener">Abrir gráfico completo</a></p>
+    <figcaption>Fuente: SECOP II, informes de supervisión del contrato LP-024-2024 (16 informes). El dato programado de abril de 2025 requiere revisión.</figcaption>
+  </figure>
+
+  <figure class="foto foto-vertical">
+    <img src="https://teoria.ignacioijar.me/wp-content/uploads/2026/09/x7-scaled.jpg" alt="Tierra, escombros y cintas de seguridad junto a un andén, con vehículos circulando en la noche." loading="lazy">
+    <figcaption>Tierra, escombros y cintas de seguridad permanecen junto al nuevo andén. A pocos metros, el tránsito continúa mientras algunos trabajos siguen siendo visibles. Foto: Ignacio Acuña.</figcaption>
+  </figure>
+
+  <h2>Diciembre de 2025 presentó la mayor diferencia</h2>
+  <p>En la fecha prevista inicialmente para la terminación, el cronograma alcanzaba el 100 %, mientras que el avance ejecutado registrado era del 68,52 %. La diferencia de 31,48 puntos porcentuales fue la mayor entre los informes analizados.</p>
+  <p>En julio de 2026, la brecha reportada era de 2,10 puntos porcentuales. Sin embargo, la programación había sido modificada en marzo, por lo que la reducción de la brecha debe interpretarse teniendo en cuenta ese cambio contractual.</p>
+
+  <figure class="grafico">
+    <iframe title="Brecha mensual entre avance programado y ejecutado" src="https://datawrapper.dwcdn.net/MftVT/1/" height="540" loading="lazy"></iframe>
+    <p class="enlace-grafico"><a href="https://datawrapper.dwcdn.net/MftVT/1/" target="_blank" rel="noopener">Abrir gráfico completo</a></p>
+    <figcaption>Fuente: SECOP II, informes de supervisión del contrato LP-024-2024 (16 informes). Brecha = avance programado menos avance ejecutado, en puntos porcentuales.</figcaption>
+  </figure>
+
+  <h2>Las preguntas que todavía quedan abiertas</h2>
+  <p>Las cifras permiten documentar el aumento de los recursos y los cambios en el plazo, pero no establecer si la adición estuvo justificada ni si todas las actividades previstas fueron ejecutadas. La siguiente etapa de la investigación deberá contrastar las cantidades de obra, las actas, los soportes de pago y la programación actualizada con las condiciones de los tramos intervenidos.</p>
+
+  <figure class="foto foto-vertical">
+    <img src="https://teoria.ignacioijar.me/wp-content/uploads/2026/09/x9-scaled.jpg" alt="Detalle de una junta irregular del pavimento que cruza una marca vial blanca." loading="lazy">
+    <figcaption>Una junta irregular atraviesa la calzada y corta una de las marcas viales. Foto: Ignacio Acuña.</figcaption>
+  </figure>
+
+  <blockquote>
+    <p>«Por ahora la base permite demostrar el aumento del valor contratado y observar las diferencias en la ejecución reportada.»</p>
+    <cite>Ignacio José Acuña Rocha, análisis preliminar de los datos de la Calle 72.</cite>
+  </blockquote>
+
+  <p>El seguimiento continúa. Las fotografías documentan condiciones observadas durante un recorrido y no constituyen, por sí solas, una prueba de incumplimiento contractual. También queda pendiente el contraste con la supervisión distrital, el contratista, la interventoría y las personas que residen o trabajan en el área.</p>
+
+  <section class="metodologia">
+    <h2>Cómo hicimos esta nota</h2>
+    <p><strong>Los datos.</strong> Se organizó documentación del proceso LP-024-2024, disponible en SECOP II. La base principal contiene 16 informes mensuales de abril de 2025 a julio de 2026. Una segunda hoja contiene 89 actividades del presupuesto oficial y sirve como referencia complementaria. La organización inicial de documentos se apoyó en NotebookLM.</p>
+    <p><strong>Los cálculos.</strong> El aumento contractual se calculó dividiendo la adición entre el valor inicial y multiplicando por 100. La brecha física corresponde a la resta del avance ejecutado al programado, en puntos porcentuales. La ampliación corresponde a los días transcurridos entre la fecha inicial y la última fecha de terminación consignada en la base. Los valores acumulados se compararon sin sumar los cortes mensuales entre sí.</p>
+    <p><strong>Los límites.</strong> Los informes llegan hasta julio de 2026: no describen necesariamente el estado de la obra en noviembre. El avance programado de abril de 2025, el cambio de base de marzo de 2026, las diferencias en los acumulados financieros y los pagos requieren verificación. Los datos del presupuesto oficial no equivalen necesariamente a cantidades ejecutadas ni a precios adjudicados.</p>
+    <p><strong>Fuentes:</strong> <a href="https://www.colombiacompra.gov.co/secop/secop-ii" target="_blank" rel="noopener">SECOP II</a> (proceso LP-024-2024). Las referencias documentales por informe están identificadas en los archivos descargables.</p>
+    <p><strong>Descargue los datos:</strong></p>
+    <ul>
+      <li><a href="seguimiento-mensual.csv" download>Seguimiento mensual (CSV)</a></li>
+      <li><a href="actividades-de-obra.csv" download>Actividades de obra (CSV)</a></li>
+      <li><a href="calle72-base.xlsx" download>Base de datos completa (Excel)</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="contenedor">
+    Nota elaborada para el módulo Periodismo de Precisión y visualización de datos · Investigación en desarrollo.
+  </div>
+</footer>
+<!-- Adaptación de la altura de los gráficos responsivos de Datawrapper. -->
+<script>
+  window.addEventListener("message", function (event) {
+    if (event.origin !== "https://datawrapper.dwcdn.net") return;
+    if (!event.data || !event.data["datawrapper-height"]) return;
+    var heights = event.data["datawrapper-height"];
+    document.querySelectorAll("iframe").forEach(function (frame) {
+      if (frame.contentWindow !== event.source) return;
+      Object.keys(heights).forEach(function (id) {
+        if (!frame.src.includes("/" + id + "/")) return;
+        var height = Number(heights[id]);
+        if (Number.isFinite(height) && height > 0) frame.style.height = height + "px";
+      });
+    });
+  });
+</script>
+</body>
+</html>
