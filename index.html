@@ -34,7 +34,16 @@
   }
 
   /* Portada editorial: texto y fotografía de la vía. */
-  header { background: var(--negro); color: white; }
+  header {
+    color: white;
+    background-color: var(--negro);
+    /* Grano de asfalto fino, sin modificar la fotografía. */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grano'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grano)' opacity='.18'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 84% 10%, #12243d 0%, transparent 64%),
+      linear-gradient(140deg, #0d1016 0%, #08090c 75%);
+    background-size: 180px 180px, cover, cover;
+  }
   .masthead {
     display: flex;
     justify-content: space-between;
@@ -96,17 +105,6 @@
   }
   .hero-image { position: relative; flex: 1; min-height: 320px; overflow: hidden; }
   .hero-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-  .route-mark {
-    position: absolute; z-index: 1; right: 13px; top: 13px;
-    width: 100px; aspect-ratio: 1;
-    border: 3px solid white;
-    background: var(--azul-profundo);
-    color: white;
-    display: grid; place-items: center;
-    font: 900 62px/.85 var(--sans);
-    letter-spacing: -.09em;
-    box-shadow: 5px 5px 0 var(--negro);
-  }
   .hero-foto figcaption {
     margin: 0;
     padding: 13px 16px;
@@ -292,7 +290,6 @@
     .seccion { font-size: 10px; letter-spacing: .075em; }
     h1 { font-size: clamp(35px, 10vw, 53px); letter-spacing: -.045em; }
     .hero-grid { gap: 22px; }
-    .route-mark { width: 68px; top: 9px; right: 9px; font-size: 42px; border-width: 2px; }
     .navegacion a { padding: 13px 11px; font-size: 10px; }
     .aviso { padding: 13px; margin-bottom: 29px; }
     .cifras { grid-template-columns: 1fr; margin: 35px 0 45px; box-shadow: 4px 4px 0 #c9d2de; }
@@ -324,7 +321,7 @@
     <p class="bajada">El valor del contrato pasó de $20.850 millones a $33.451 millones y su plazo se amplió en 242 días. Los informes de supervisión muestran diferencias entre el avance previsto y el ejecutado.</p>
     <p class="firma">Por <strong>Ignacio José Acuña Rocha</strong><br>Barranquilla · 29 de noviembre de 2026</p>
   </div>  <figure class="foto hero-foto">
-    <div class="hero-image"><span class="route-mark" aria-hidden="true">72</span><img src="https://teoria.ignacioijar.me/wp-content/uploads/2026/09/x15.jpg" alt="Vista nocturna de la Avenida Shakira, con semáforos, marcas viales y alumbrado público."></div>
+    <div class="hero-image"><img src="https://teoria.ignacioijar.me/wp-content/uploads/2026/09/x15.jpg" alt="Vista nocturna de la Avenida Shakira, con semáforos, marcas viales y alumbrado público."></div>
     <figcaption>La Avenida Shakira se extiende bajo semáforos, luminarias y nuevas marcas viales. Fotografías: Ignacio Acuña. Fecha de captura pendiente de confirmación.</figcaption>
   </figure></div></div></header>
 <nav class="navegacion" aria-label="Capítulos del reportaje"><div class="contenedor nav-inner">
