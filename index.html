@@ -23,7 +23,10 @@
   body {
     margin: 0;
     color: var(--tinta);
-    background: var(--blanco);
+    background-color: var(--blanco);
+    /* Papel de grano fino; las visualizaciones conservan su propio fondo blanco. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='papel'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papel)' opacity='.10'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
     font: 20px/1.72 Georgia, "Times New Roman", serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -114,31 +117,91 @@
     line-height: 1.55;
   }
 
-  /* Índice de acceso rápido */
+  /* Índice editorial: navegación por capítulos. */
   .navegacion {
-    background: var(--azul-profundo);
     position: sticky;
     top: 0;
     z-index: 5;
-    border-top: 1px solid #3e526f;
-    border-bottom: 1px solid #3e526f;
+    background: var(--azul-profundo);
+    border-top: 1px solid #354961;
+    border-bottom: 1px solid #273d59;
+    box-shadow: 0 5px 18px #07172e20;
   }
-  .nav-inner { display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: thin; }
-  .navegacion a {
-    flex: 0 0 auto;
-    padding: 14px 15px;
-    color: white;
-    border-right: 1px solid #3e526f;
-    text-decoration: none;
-    font-size: 11px;
-    line-height: 1.25;
-    letter-spacing: .035em;
-    font-weight: 700;
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 104px repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .nav-index {
+    align-self: center;
+    color: #a4b6ce;
+    font: 700 10px/1.35 var(--sans);
+    letter-spacing: .12em;
     text-transform: uppercase;
-    white-space: nowrap;
   }
-  .navegacion a:first-child { border-left: 1px solid #3e526f; }
-  .navegacion a:hover, .navegacion a:focus-visible { background: white; color: var(--azul); }
+  .nav-index strong { color: white; display: block; font-size: 12px; letter-spacing: .04em; margin-top: 3px; }
+  .navegacion a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 10px 7px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background .18s ease, color .18s ease;
+  }
+  .nav-num {
+    color: #8ca9ce;
+    font: 900 27px/.95 var(--sans);
+    letter-spacing: -.09em;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .nav-label {
+    font: 700 12px/1.2 var(--sans);
+    white-space: nowrap;
+    letter-spacing: -.015em;
+  }
+  .navegacion a::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 5px;
+    height: 2px;
+    background: #9dbce5;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s ease;
+  }
+  .navegacion a:hover, .navegacion a:focus-visible, .navegacion a[aria-current="location"] {
+    background: #183659;
+  }
+  .navegacion a:hover::after, .navegacion a:focus-visible::after, .navegacion a[aria-current="location"]::after { transform: scaleX(1); }
+  .navegacion a:hover .nav-num, .navegacion a[aria-current="location"] .nav-num { color: white; }
+  @media (max-width: 1000px) {
+    .nav-inner { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    .nav-index { display: none; }
+    .navegacion a { gap: 6px; padding-left: 5px; padding-right: 5px; }
+    .nav-num { font-size: 24px; }
+  }
+  @media (max-width: 780px) {
+    html { scroll-padding-top: 125px; }
+    .nav-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 5px; padding-top: 6px; padding-bottom: 6px; }
+    .navegacion a { padding: 9px 5px 11px; }
+    .nav-num { font-size: 23px; }
+    .nav-label { font-size: 11px; }
+  }
+  @media (max-width: 390px) {
+    .navegacion a { gap: 4px; padding: 9px 3px 11px; }
+    .nav-num { font-size: 19px; }
+    .nav-label { font-size: 10px; }
+  }
 
   /* Página interior: texto legible y visualizaciones de página completa. */
   main { padding-top: 38px; padding-bottom: 76px; counter-reset: capitulo; }
@@ -290,7 +353,6 @@
     .seccion { font-size: 10px; letter-spacing: .075em; }
     h1 { font-size: clamp(35px, 10vw, 53px); letter-spacing: -.045em; }
     .hero-grid { gap: 22px; }
-    .navegacion a { padding: 13px 11px; font-size: 10px; }
     .aviso { padding: 13px; margin-bottom: 29px; }
     .cifras { grid-template-columns: 1fr; margin: 35px 0 45px; box-shadow: 4px 4px 0 #c9d2de; }
     .cifra { border-right: 0; border-bottom: 2px solid var(--azul-profundo); }
@@ -305,11 +367,12 @@
     main .foto figcaption { padding: 16px; border-left-width: 4px; }
     .metodologia ul { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .navegacion a, .navegacion a::after { transition: none; } }
   @media print {
     header, footer, .metodologia, blockquote, .cifra { background: #fff !important; color: #000 !important; }
     header *, footer *, .metodologia *, blockquote *, .cifra * { color: #000 !important; }
     .navegacion { display: none; }
+    body { background: white !important; }
     .grafico, .cifras { box-shadow: none; }
   }
 </style>
@@ -325,7 +388,13 @@
     <figcaption>La Avenida Shakira se extiende bajo semáforos, luminarias y nuevas marcas viales. Fotografías: Ignacio Acuña. Fecha de captura pendiente de confirmación.</figcaption>
   </figure></div></div></header>
 <nav class="navegacion" aria-label="Capítulos del reportaje"><div class="contenedor nav-inner">
-  <a href="#presupuesto">01 · Presupuesto</a><a href="#finanzas">02 · Finanzas</a><a href="#avance">03 · Avance</a><a href="#brecha">04 · Brecha</a><a href="#preguntas">05 · Preguntas</a><a href="#metodologia">Metodología</a>
+  <span class="nav-index" aria-hidden="true">En esta<strong>historia</strong></span>
+  <a href="#presupuesto"><span class="nav-num" aria-hidden="true">01</span><span class="nav-label">Presupuesto</span></a>
+  <a href="#finanzas"><span class="nav-num" aria-hidden="true">02</span><span class="nav-label">Finanzas</span></a>
+  <a href="#avance"><span class="nav-num" aria-hidden="true">03</span><span class="nav-label">Avance</span></a>
+  <a href="#brecha"><span class="nav-num" aria-hidden="true">04</span><span class="nav-label">Brecha</span></a>
+  <a href="#preguntas"><span class="nav-num" aria-hidden="true">05</span><span class="nav-label">Preguntas</span></a>
+  <a href="#metodologia"><span class="nav-num" aria-hidden="true">06</span><span class="nav-label">Metodología</span></a>
 </div></nav>
 <main class="contenedor">
   <aside class="aviso">
@@ -425,6 +494,34 @@
   </div>
 </footer>
 <script>
+  // Señala el capítulo que está leyendo el visitante.
+  (function () {
+    var links = Array.from(document.querySelectorAll(".navegacion a"));
+    var sections = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    var nav = document.querySelector(".navegacion");
+    var queued = false;
+    function update() {
+      queued = false;
+      var limit = nav.getBoundingClientRect().bottom + 48;
+      var current = -1;
+      sections.forEach(function (section, index) {
+        if (section && section.getBoundingClientRect().top <= limit) current = index;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) current = links.length - 1;
+      links.forEach(function (link, index) {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function schedule() {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("load", schedule);
+    schedule();
+  })();
   window.addEventListener("message", function (event) {
     if (event.origin !== "https://datawrapper.dwcdn.net") return;
     if (!event.data || !event.data["datawrapper-height"]) return;
