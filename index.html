@@ -24,9 +24,9 @@
     margin: 0;
     color: var(--tinta);
     background-color: var(--blanco);
-    /* Papel de grano fino; las visualizaciones conservan su propio fondo blanco. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='papel'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papel)' opacity='.10'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+    /* Papel con relieve de fibras y grano fino; los gráficos conservan su fondo blanco. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'240'%20viewBox%3D'0%200%20240%20240'%3E%3Cfilter%20id%3D'fibra'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.29%20.46'%20numOctaves%3D'4'%20stitchTiles%3D'stitch'%20result%3D'noise'%2F%3E%3CfeDiffuseLighting%20in%3D'noise'%20surfaceScale%3D'2.6'%20diffuseConstant%3D'1.15'%20lighting-color%3D'white'%3E%3CfeDistantLight%20azimuth%3D'230'%20elevation%3D'52'%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D'linear'%20slope%3D'.78'%20intercept%3D'.22'%2F%3E%3CfeFuncG%20type%3D'linear'%20slope%3D'.78'%20intercept%3D'.22'%2F%3E%3CfeFuncB%20type%3D'linear'%20slope%3D'.78'%20intercept%3D'.22'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cfilter%20id%3D'grano'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.72'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23fibra)'%20opacity%3D'.34'%2F%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23grano)'%20opacity%3D'.075'%2F%3E%3C%2Fsvg%3E");
+    background-size: 240px 240px;
     font: 20px/1.72 Georgia, "Times New Roman", serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -73,16 +73,21 @@
     align-items: stretch;
     padding: 46px 0 46px;
   }
-  .hero-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; container-type: inline-size; }
   h1 {
-    font-size: clamp(42px, 5.5vw, 82px);
+    font-size: clamp(30px, 5vw, 70px);
+    font-size: min(76px, 12.5cqi);
     line-height: .98;
     letter-spacing: -.064em;
     font-weight: 900;
     margin: 0 0 27px;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    text-wrap: pretty;
   }
   h1 span {
+    white-space: nowrap;
     color: white;
     text-decoration: underline;
     text-decoration-color: #8aadd8;
@@ -338,7 +343,7 @@
 
   @media (max-width: 850px) {
     .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 32px 0; }
-    h1 { font-size: clamp(40px, 8vw, 74px); max-width: 15ch; }
+    h1 { font-size: clamp(30px, 7vw, 74px); font-size: min(76px, 12.5cqi); max-width: 100%; }
     .hero-image { min-height: 0; aspect-ratio: 16 / 10; }
     .hero-foto { width: 100%; }
     .cifra strong { font-size: clamp(29px, 5vw, 48px); }
@@ -351,7 +356,7 @@
     .masthead { padding: 15px 0; }
     .contract-code { font-size: 10px; }
     .seccion { font-size: 10px; letter-spacing: .075em; }
-    h1 { font-size: clamp(35px, 10vw, 53px); letter-spacing: -.045em; }
+    h1 { font-size: clamp(28px, 8.3vw, 49px); font-size: min(53px, 12cqi); letter-spacing: -.055em; }
     .hero-grid { gap: 22px; }
     .aviso { padding: 13px; margin-bottom: 29px; }
     .cifras { grid-template-columns: 1fr; margin: 35px 0 45px; box-shadow: 4px 4px 0 #c9d2de; }
